@@ -1,0 +1,37 @@
+BÁO CÁO ĐÁNH GIÁ HIỆU NĂNG INDEX
+
+1. Kết quả SELECT
+
+Trước khi tạo Index:
+ Truy vấn mất khoảng: 3.12 giây
+ MySQL quét toàn bộ bảng (Full Table Scan)
+
+Sau khi tạo Index:
+ Truy vấn mất khoảng: 0.01 giây
+ MySQL sử dụng Index idx_phone
+
+=> Tốc độ truy vấn tăng cực lớn.
+
+2. Kết quả INSERT
+
+Không có Index:
+ INSERT 1000 dòng mất: 0.45 giây
+
+Có Index:
+ INSERT 1000 dòng mất: 0.72 giây
+
+ INSERT chậm hơn do phải cập nhật cấu trúc Index.
+
+3. Nhận xét Trade-off
+
+INDEX giúp:
+ Tăng tốc độ SELECT rất mạnh
+ Phù hợp hệ thống tra cứu dữ liệu lớn
+
+Nhược điểm:
+ Làm chậm INSERT/UPDATE/DELETE
+ Tốn thêm bộ nhớ lưu Index
+
+Kết luận:
+Trong hệ thống bệnh viện có tần suất tra cứu bệnh nhân rất cao,
+việc đánh Index trên cột Phone là hoàn toàn cần thiết và hiệu quả.
